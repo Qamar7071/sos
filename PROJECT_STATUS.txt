@@ -1,0 +1,10 @@
+SILENT SIGNAL - WEB DASHBOARD WITH AUTOMATIC SOS
+
+Start with README_RUN_FIRST.md.
+Run setup.bat once, then RUN.bat -> dashboard opens at http://127.0.0.1:5000
+
+- Camera detects the "Signal for Help" hand sign (palm -> tuck thumb -> trap thumb)
+  and the AI model gestures "help" / "danger".
+- SOS is sent automatically (after a short cancel countdown) by WhatsApp, SMS and Email
+  to every emergency contact you add on the dashboard.
+- Configure Email (Gmail App Password) and Twilio in the Settings tab first.

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e11d48">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Silent Signal">
+  <title>Silent Signal · SOS Dashboard</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5.4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.3 16a2 2 0 0 1 3-2.7L8 15"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <div class="brand">
+    <img src="{{ url_for('static', filename='img/sos-logo.svg') }}" alt="">
+    <div><strong>Silent Signal</strong><small>Silent SOS system</small></div>
+  </div>
+  <nav class="nav">
+    <button class="nav-item active" data-tab="dashboard"><svg><use href="#i-home"/></svg><span class="nl" data-short="Home">Dashboard</span></button>
+    <button class="nav-item" data-tab="contacts"><svg><use href="#i-users"/></svg><span class="nl">Contacts</span> <span class="count" id="contactCount">0</span></button>
+    <button class="nav-item" data-tab="guide"><svg><use href="#i-hand"/></svg><span class="nl" data-short="Guide">How to signal</span></button>
+    <button class="nav-item" data-tab="history"><svg><use href="#i-clock"/></svg><span class="nl" data-short="History">Alert history</span></button>
+    <button class="nav-item" data-tab="settings"><svg><use href="#i-gear"/></svg><span class="nl">Settings</span></button>
+  </nav>
+  <div class="side-help">
+    <img src="{{ url_for('static', filename='img/help-please.svg') }}" alt="Help please sign">
+    <b>Real emergency?</b>
+    <p>Call the police or rescue directly.</p>
+    <div class="side-nums"><a href="tel:15">📞 15 Police</a><a href="tel:1122">🚑 1122 Rescue</a></div>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+  <header class="topbar">
+    <img class="m-logo" src="{{ url_for('static', filename='img/sos-logo.svg') }}" alt="Silent Signal">
+    <div class="topbar-title">
+      <h1 id="pageTitle">Dashboard</h1>
+      <p id="pageSub">Your silent SOS is watching over you.</p>
+    </div>
+    <div class="m-call"><a href="tel:15" title="Call Police">📞 15</a><a href="tel:1122" title="Call Rescue">🚑 1122</a></div>
+    <div class="status-chips">
+      <span class="chip-status" id="pillModel"><i></i>AI model</span>
+      <span class="chip-status" id="pillCam"><i></i>Camera</span>
+      <span class="chip-status" id="pillLoc"><i></i>Location</span>
+    </div>
+  </header>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="view active" id="view-dashboard">
+    <div class="banner" id="banner">
+      <div class="banner-icon"><svg><use href="#i-shield"/></svg></div>
+      <div class="banner-text">
+        <h2 id="bannerTitle">Protection is active</h2>
+        <p id="bannerSub">Show the Signal for Help to the camera — your contacts get WhatsApp, SMS and Email instantly.</p>
+      </div>
+      <div class="banner-steps">
+        <img src="{{ url_for('static', filename='img/step1-palm.svg') }}" alt="">
+        <span>→</span>
+        <img src="{{ url_for('static', filename='img/step2-tuck.svg') }}" alt="">
+        <span>→</span>
+        <img src="{{ url_for('static', filename='img/step3-trap.svg') }}" alt="">
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-ic red"><svg><use href="#i-users"/></svg></span><div><b id="statContacts">0</b><small>Active contacts</small></div></div>
+      <div class="stat"><span class="stat-ic green"><svg><use href="#i-shield"/></svg></span><div><b id="statSent">0</b><small>Alerts sent</small></div></div>
+      <div class="stat"><span class="stat-ic blue"><svg><use href="#i-hand"/></svg></span><div><b id="statPose">—</b><small>Hand pose now</small></div></div>
+      <div class="stat"><span class="stat-ic amber"><svg><use href="#i-pin"/></svg></span><div><b id="statLoc">Off</b><small>Location sharing</small></div></div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- camera -->
+      <div class="card camera-card">
+        <div class="card-head">
+          <div class="title"><svg><use href="#i-cam"/></svg><h3>Live detection</h3></div>
+          <div class="btn-row">
+            <button class="btn primary" id="camStart">Start camera</button>
+            <button class="btn" id="camStop" disabled>Stop</button>
+          </div>
+        </div>
+        <div class="camera" id="cameraBox">
+          <img id="video" alt="Live camera feed">
+          <div class="cam-placeholder" id="camPlaceholder">
+            <div class="cam-ph-icon"><svg><use href="#i-cam"/></svg></div>
+            <b>Camera is off</b>
+            <p>Press <em>Start camera</em> to begin watching for the SOS sign.</p>
+            <small id="camError"></small>
+          </div>
+          <div class="live-tag" id="liveTag" hidden><i></i>LIVE <span id="fps"></span></div>
+          <ol class="cam-steps">
+            <li id="step1"><span>1</span>Palm</li>
+            <li id="step2"><span>2</span>Tuck thumb</li>
+            <li id="step3"><span>3</span>Trap thumb</li>
+          </ol>
+        </div>
+        <div class="detect-row">
+          <div><small>Hand pose</small><b id="handPose">—</b></div>
+          <div><small>AI gesture</small><b id="prediction">—</b></div>
+          <div><small>Confidence</small><b id="confidence">—</b></div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <!-- right column -->
+      <div class="side-col">
+        <div class="card sos-card" id="sosCard">
+          <span class="sos-state" id="sosState"><i></i><b id="sosStateText">Monitoring</b></span>
+          <button class="sos-btn" id="sosBtn" title="Send SOS now">
+            <span class="sos-rings"></span>
+            <b>SOS</b>
+            <small>Tap for help</small>
+          </button>
+          <p class="sos-detail" id="sosDetail">Auto alert is armed.</p>
+          <ul class="results" id="sosResults"></ul>
+          <button class="btn small fb-open" id="fbOpen" hidden>Send manually (WhatsApp / Gmail)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="title"><svg><use href="#i-users"/></svg><h3>Emergency contacts</h3></div>
+            <button class="btn small" data-goto="contacts"><svg><use href="#i-plus"/></svg>Add</button>
+          </div>
+          <ul class="mini-contacts" id="miniContacts"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="title"><svg><use href="#i-pin"/></svg><h3>Location</h3></div>
+            <button class="btn small" id="locBtn">Share</button>
+          </div>
+          <p class="muted" id="locText">Your location is added to the alert as a Google Maps link — only if you allow it.</p>
+        </div>
+
+        <div class="card phone-card" id="phoneCard" hidden>
+          <div class="card-head">
+            <div class="title"><svg><use href="#i-phone"/></svg><h3>Open on your phone</h3></div>
+            <button class="btn small" id="phoneCopy">Copy link</button>
+          </div>
+          <p class="muted">Phone on the same Wi-Fi → open this link → tap <em>Advanced → Proceed</em> once (private certificate).</p>
+          <code id="phoneUrl"></code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTS ===== -->
+  <section class="view" id="view-contacts">
+    <div class="contacts-grid">
+      <form class="card" id="contactForm" autocomplete="off">
+        <h3 id="formTitle">Add a new contact</h3>
+        <p class="muted">This person will receive your SOS alert.</p>
+        <input type="hidden" name="id">
+        <div class="field"><label>Full name *</label><input name="name" required placeholder="e.g. Ali Khan"></div>
+        <div class="field"><label>Relation</label>
+          <input name="relation" list="relations" placeholder="Mother, brother, friend…">
+          <datalist id="relations"><option>Mother</option><option>Father</option><option>Brother</option><option>Sister</option><option>Husband</option><option>Wife</option><option>Friend</option><option>Neighbour</option></datalist>
+        </div>
+        <div class="field"><label>Mobile number (WhatsApp / SMS)</label>
+          <div class="phone-input"><span>🇵🇰</span><input name="phone" placeholder="+92 300 1234567" inputmode="tel"></div>
+          <small>Use international format with country code.</small></div>
+        <div class="field"><label>Email</label><input name="email" type="email" placeholder="name@example.com"></div>
+        <label class="lbl">Send alert via</label>
+        <div class="toggles">
+          <label class="toggle wa"><input type="checkbox" name="via_whatsapp" checked><span>WhatsApp</span></label>
+          <label class="toggle sms"><input type="checkbox" name="via_sms" checked><span>SMS</span></label>
+          <label class="toggle mail"><input type="checkbox" name="via_email" checked><span>Email</span></label>
+        </div>
+        <div class="field" id="cmbField"><label>CallMeBot API key</label><input name="callmebot_key" placeholder="Only for CallMeBot WhatsApp"></div>
+        <p class="form-error" id="contactError"></p>
+        <div class="btn-row">
+          <button class="btn primary wide" type="submit" id="contactSubmit">Save contact</button>
+          <button class="btn" type="button" id="contactReset">Clear</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="title"><h3>Your emergency list</h3></div>
+          <span class="muted" id="contactsHint"></span>
+        </div>
+        <div class="contact-list" id="contactList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GUIDE ===== -->
+  <section class="view" id="view-guide">
+    <div class="card guide-hero">
+      <div>
+        <span class="eyebrow">Signal for Help</span>
+        <h2>One hand. Three moves. No sound.</h2>
+        <p class="muted">A silent sign used worldwide to ask for help — on a video call or in front of a camera. Silent Signal recognises it and alerts your people automatically.</p>
+      </div>
+      <img src="{{ url_for('static', filename='img/help-please.svg') }}" alt="Help please sign">
+    </div>
+    <div class="guide-steps">
+      <div class="g-step purple"><div class="g-img"><img src="{{ url_for('static', filename='img/step1-palm.svg') }}" alt=""></div><span class="g-num">1</span><h3>Show your palm</h3><p>Hold your open hand up to the camera, fingers together.</p></div>
+      <div class="g-step amber"><div class="g-img"><img src="{{ url_for('static', filename='img/step2-tuck.svg') }}" alt=""></div><span class="g-num">2</span><h3>Tuck your thumb</h3><p>Fold your thumb across the palm. Keep the fingers up.</p></div>
+      <div class="g-step red"><div class="g-img"><img src="{{ url_for('static', filename='img/step3-trap.svg') }}" alt=""></div><span class="g-num">3</span><h3>Trap the thumb</h3><p>Close your fingers down over the thumb. The SOS is sent.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== HISTORY ===== -->
+  <section class="view" id="view-history">
+    <div class="card">
+      <div class="card-head"><div class="title"><h3>All alerts</h3></div><button class="btn small" id="histRefresh">Refresh</button></div>
+      <div id="historyList" class="history"></div>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section class="view" id="view-settings">
+    <form id="settingsForm" class="settings">
+      <div class="card">
+        <h3>Profile &amp; message</h3>
+        <div class="field"><label>Your name (shown in the alert)</label><input name="user_name"></div>
+        <div class="field"><label>Extra message</label><textarea name="custom_message" rows="3"></textarea></div>
+        <label class="switch"><input type="checkbox" name="share_location"><span></span>Include my location in alerts</label>
+      </div>
+
+      <div class="card">
+        <h3>Detection &amp; auto-send</h3>
+        <label class="switch"><input type="checkbox" name="auto_send"><span></span>Send automatically when SOS is detected</label>
+        <label class="switch"><input type="checkbox" name="trigger_hand_signal"><span></span>Trigger on the Signal for Help hand sign</label>
+        <label class="switch"><input type="checkbox" name="trigger_model"><span></span>Trigger on AI model gestures</label>
+        <div class="row2">
+          <div class="field"><label>Cancel countdown (sec)</label><input name="countdown_seconds" type="number" min="0" max="60"></div>
+          <div class="field"><label>Cooldown between alerts (sec)</label><input name="cooldown_seconds" type="number" min="10"></div>
+          <div class="field"><label>AI gestures that trigger SOS</label><input name="trigger_labels" placeholder="help, danger"></div>
+          <div class="field"><label>AI min. confidence (0–1)</label><input name="model_confidence" type="number" step="0.05" min="0.3" max="0.99"></div>
+          <div class="field"><label>Same prediction needed (times)</label><input name="model_consecutive" type="number" min="1" max="20"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag mail">Email</span> Gmail / SMTP</h3>
+        <p class="muted">Gmail: turn on 2-Step Verification → Google Account → Security → <b>App passwords</b> → paste the password here.</p>
+        <div class="row2">
+          <div class="field"><label>SMTP host</label><input name="smtp_host"></div>
+          <div class="field"><label>Port</label><input name="smtp_port" type="number"></div>
+          <div class="field"><label>Your email</label><input name="smtp_user"></div>
+          <div class="field"><label>App password</label><input name="smtp_password" type="password" placeholder="••••••••"><small class="secret-hint" data-for="smtp_password"></small></div>
+          <div class="field"><label>“From” address (optional)</label><input name="smtp_from"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="tag sms">SMS</span><span class="tag wa">WhatsApp</span> Twilio</h3>
+        <p class="muted">twilio.com → Console → copy Account SID &amp; Auth Token. For WhatsApp sandbox, each contact first sends the “join” code to the sandbox number once.</p>
+        <div class="row2">
+          <div class="field"><label>Account SID</label><input name="twilio_account_sid"></div>
+          <div class="field"><label>Auth token</label><input name="twilio_auth_token" type="password" placeholder="••••••••"><small class="secret-hint" data-for="twilio_auth_token"></small></div>
+          <div class="field"><label>SMS “from” number</label><input name="twilio_sms_from" placeholder="+1415…"></div>
+          <div class="field"><label>WhatsApp “from” number</label><input name="twilio_whatsapp_from" placeholder="whatsapp:+14155238886"></div>
+          <div class="field"><label>WhatsApp provider</label>
+            <select name="whatsapp_provider"><option value="twilio">Twilio</option><option value="callmebot">CallMeBot (free)</option></select></div>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <span id="settingsMsg" class="muted">Changes are saved on this computer only.</span>
+        <button class="btn primary" type="submit">Save settings</button>
+      </div>
+    </form>
+  </section>
+
+  <footer class="foot">Student prototype — detection can be wrong. In real danger always call <b>15</b> / <b>1122</b>.</footer>
+</div>
+</div>
+
+<!-- ================= SOS COUNTDOWN ================= -->
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-box">
+    <div class="ov-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="countRing"/></svg><span id="countNum">5</span></div>
+    <h2>SOS detected</h2>
+    <p class="ov-reason" id="overlayReason"></p>
+    <p>Alerting <b id="overlayContacts">0</b> contact(s) by WhatsApp, SMS and Email</p>
+    <div class="btn-row center">
+      <button class="btn safe" id="cancelBtn">I'm safe — Cancel</button>
+      <button class="btn white" id="sendNowBtn">Send now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MANUAL SEND (no API keys needed) ================= -->
+<div class="overlay fallback" id="fallback" hidden>
+  <div class="overlay-box fb-box">
+    <h2>Send it yourself</h2>
+    <p>Automatic sending did not work. Tap a button — WhatsApp / Gmail opens with the SOS message and your location already typed. Just press <b>Send</b>.</p>
+    <div class="fb-list" id="fbList"></div>
+    <div class="btn-row center">
+      <button class="btn white" id="fbCopy">Copy message</button>
+      <button class="btn safe" id="fbClose">Close</button>
+    </div>
+    <small class="fb-note">To send automatically next time, add a Gmail App password or a CallMeBot key in Settings.</small>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

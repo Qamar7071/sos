@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Help please signpost">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6fd6"/><stop offset=".6" stop-color="#6fa8f0"/><stop offset="1" stop-color="#cfe3fb"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#1f2329"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".92" filter="url(#soft)">
+    <ellipse cx="70" cy="250" rx="90" ry="34"/><ellipse cx="150" cy="268" rx="80" ry="28"/>
+    <ellipse cx="300" cy="258" rx="110" ry="36"/><ellipse cx="380" cy="230" rx="60" ry="30"/>
+    <ellipse cx="330" cy="60" rx="50" ry="14" opacity=".6"/><ellipse cx="60" cy="80" rx="40" ry="10" opacity=".5"/>
+  </g>
+  <rect x="192" y="70" width="16" height="230" rx="3" fill="#2a2e34"/>
+  <g transform="rotate(-6 200 105)">
+    <rect x="95" y="70" width="210" height="64" rx="10" fill="url(#board)" stroke="#e9e9e9" stroke-width="4"/>
+    <text x="200" y="117" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="44" font-weight="900" fill="#fff" letter-spacing="4">HELP</text>
+  </g>
+  <g transform="rotate(3 200 175)">
+    <rect x="80" y="142" width="240" height="64" rx="10" fill="url(#board)" stroke="#e9e9e9" stroke-width="4"/>
+    <text x="200" y="189" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="40" font-weight="900" fill="#fff" letter-spacing="3">PLEASE</text>
+  </g>
+</svg>
